@@ -8,12 +8,11 @@ My name is Andreas Avoukatos, and I am a master's student in the [Algorithms, Lo
 My main interest lies in the mathematics behind proof assistants. During my undergraduate years, my biggest gripe was that computers didn't feel nearly as useful to pure mathematicians as they were to applied ones (having dabbled in both worlds myself). Discovering Homotopy Type Theory during my graduate studies changed that completely, and I've been fortunate enough to attend a few incredible workshops in the broader field abroad! :)
 
 ## CV & Contact 
-- You can find my CV [[Avoukatos_CV_latest.pdf|here]] (updated May 26)
+- You can find my CV [[Avoukatos_CV_latest.pdf|here]] (updated November of 2026)
 - Email: aavoukatos [at] di.uoa.gr 
 - RSS: [feed](https://andreas-avoukatos.github.io/my-digital-garden/index.xml)
 
 ---
-
 ## What's this?
 This corner of the internet serves as my digital garden and a study diary, as I'm going through my master's thesis. On the left sidebar, you can find my [[Weeknotes/|weekly notes]] alongside a few words about the [[Attended events/|events]] I've had the opportunity to attend. 
 
