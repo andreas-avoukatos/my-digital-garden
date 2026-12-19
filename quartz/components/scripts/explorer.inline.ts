@@ -1,8 +1,18 @@
 import { FileTrieNode } from "../../util/fileTrie"
 import { FullSlug, resolveRelative, simplifySlug } from "../../util/path"
 import { ContentDetails } from "../../plugins/emitters/contentIndex"
+import renderMathInElement from "katex/contrib/auto-render"
 
 type MaybeHTMLElement = HTMLElement | undefined
+
+function renderMathTitle(element: HTMLElement) {
+  renderMathInElement(element, {
+    delimiters: [
+      { left: "$", right: "$", display: false },
+    ],
+    throwOnError: false,
+  })
+}
 
 interface ParsedOptions {
   folderClickBehavior: "collapse" | "link"
@@ -87,6 +97,7 @@ function createFileNode(currentSlug: FullSlug, node: FileTrieNode): HTMLLIElemen
   a.href = resolveRelative(currentSlug, node.slug)
   a.dataset.for = node.slug
   a.textContent = node.displayName
+  renderMathTitle(a)
 
   if (currentSlug === node.slug) {
     a.classList.add("active")
@@ -119,10 +130,12 @@ function createFolderNode(
     a.dataset.for = folderPath
     a.className = "folder-title"
     a.textContent = node.displayName
+    renderMathTitle(a)
     button.replaceWith(a)
   } else {
     const span = titleContainer.querySelector(".folder-title") as HTMLElement
     span.textContent = node.displayName
+    renderMathTitle(span)
   }
 
   // if the saved state is collapsed or the default state is collapsed

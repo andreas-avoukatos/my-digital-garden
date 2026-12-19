@@ -64,9 +64,17 @@ export default ((opts?: Partial<BreadcrumbOptions>) => {
         crumb.displayName = options.rootName
       }
 
-      // For last node (current page), set empty path
       if (idx === pathNodes.length - 1) {
         crumb.path = ""
+
+        const filename = (fileData.relativePath ?? fileData.slug ?? "")
+          .split("/")
+          .at(-1)
+          ?.replace(/\.md$/i, "")
+
+        if (idx > 0 && filename && filename !== "index") {
+          crumb.displayName = filename
+        }
       }
 
       return crumb

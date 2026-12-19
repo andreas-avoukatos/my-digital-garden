@@ -9,3 +9,19 @@
   color: var(--tertiary);  /* Uses your theme's accent color. Change to 'inherit' for standard text color */
   font-weight: bold;       /* Optional: makes the bullet stand out more */
 }
+
+
+.article-title .katex,
+.explorer .katex,
+.toc .katex {
+  font-size: 1em;
+}
+
+/* Prevent punctuation from separating from inline mathematics */
+.katex:not(.katex-display .katex)::after {
+  content: "\2060";
+}
+
+.center > hr {
+  display: none;
+}

@@ -4,6 +4,8 @@ import { visit } from "unist-util-visit"
 import { toString } from "mdast-util-to-string"
 import Slugger from "github-slugger"
 
+import type { PhrasingContent } from "mdast"
+
 export interface Options {
   maxDepth: 1 | 2 | 3 | 4 | 5 | 6
   minEntries: number
@@ -22,6 +24,24 @@ interface TocEntry {
   depth: number
   text: string
   slug: string // this is just the anchor (#some-slug), not the canonical slug
+  label: TocLabelPart[]
+}
+
+type TocLabelPart = {
+  value: string
+  math: boolean
+}
+
+function tocLabelParts(node: PhrasingContent): TocLabelPart[] {
+  if (node.type === "inlineMath") {
+    return [{ value: node.value, math: true }]
+  }
+
+  if ("children" in node) {
+    return node.children.flatMap(tocLabelParts)
+  }
+
+  return [{ value: toString(node), math: false }]
 }
 
 const slugAnchor = new Slugger()
@@ -45,6 +65,7 @@ export const TableOfContents: QuartzTransformerPlugin<Partial<Options>> = (userO
                   toc.push({
                     depth: node.depth,
                     text,
+                    label: node.children.flatMap(tocLabelParts),
                     slug: slugAnchor.slug(text),
                   })
                 }

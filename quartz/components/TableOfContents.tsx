@@ -9,6 +9,8 @@ import { i18n } from "../i18n"
 import OverflowListFactory from "./OverflowList"
 import { concatenateResources } from "../util/resources"
 
+import katex from "katex"
+
 interface Options {
   layout: "modern" | "legacy"
 }
@@ -62,7 +64,21 @@ export default ((opts?: Partial<Options>) => {
           {fileData.toc.map((tocEntry) => (
             <li key={tocEntry.slug} class={`depth-${tocEntry.depth}`}>
               <a href={`#${tocEntry.slug}`} data-for={tocEntry.slug}>
-                {tocEntry.text}
+                {tocEntry.label.map((part, i) =>
+                  part.math ? (
+                    <span
+                      key={i}
+                      dangerouslySetInnerHTML={{
+                        __html: katex.renderToString(part.value, {
+                          throwOnError: false,
+                          displayMode: false,
+                        }),
+                      }}
+                    />
+                  ) : (
+                    part.value
+                  ),
+                )}
               </a>
             </li>
           ))}
@@ -87,7 +103,21 @@ export default ((opts?: Partial<Options>) => {
           {fileData.toc.map((tocEntry) => (
             <li key={tocEntry.slug} class={`depth-${tocEntry.depth}`}>
               <a href={`#${tocEntry.slug}`} data-for={tocEntry.slug}>
-                {tocEntry.text}
+                {tocEntry.label.map((part, i) =>
+                  part.math ? (
+                    <span
+                      key={i}
+                      dangerouslySetInnerHTML={{
+                        __html: katex.renderToString(part.value, {
+                          throwOnError: false,
+                          displayMode: false,
+                        }),
+                      }}
+                    />
+                  ) : (
+                    part.value
+                  ),
+                )}
               </a>
             </li>
           ))}
