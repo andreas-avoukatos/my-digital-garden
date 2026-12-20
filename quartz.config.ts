@@ -14,7 +14,7 @@ const config: QuartzConfig = {
     locale: "en-US",
     baseUrl: "avoukatos.xyz",
     ignorePatterns: ["private", "templates", ".obsidian"],
-    defaultDateType: "created",
+    defaultDateType: "modified",
     theme: {
       fontOrigin: "googleFonts",
       cdnCaching: true,
