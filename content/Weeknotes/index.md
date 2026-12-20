@@ -1,6 +1,7 @@
 ---
 title: Weeknotes
 draft: false
+date: 2026-11-15
 ---
 This section's main purpose is to track my thesis progress by providing frequent™ updates. Other than that, it should consist of new or interesting concepts, intriguing problems and solutions, or stubborn thoughts shy of providing closure to proofs.
 
