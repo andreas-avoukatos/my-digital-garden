@@ -3,7 +3,7 @@ import * as Plugin from "./quartz/plugins"
 
 const config: QuartzConfig = {
   configuration: {
-    pageTitle: "Λvocado's Garden",
+    pageTitle: "Λvocado’s Garden",
     pageTitleSuffix: "",
     contentDir: "/Users/andreasavoukatos/Library/Mobile\ Documents/iCloud~md~obsidian/Documents/Obsidian\ Vault/Garden",
     enableSPA: true,
@@ -23,6 +23,30 @@ const config: QuartzConfig = {
         body: "Source Sans Pro",
         code: "IBM Plex Mono",
       },
+      // colors: {
+      //   lightMode: {
+      //     light: "#f9f5d7",
+      //     lightgray: "#ede8d0",
+      //     gray: "#7c6f64",
+      //     darkgray: "#504945",
+      //     dark: "#3c3836",
+      //     secondary: "#427b58",
+      //     tertiary: "#79740e",
+      //     highlight: "rgba(66, 123, 88, 0.08)",
+      //     textHighlight: "#fabd2f44",
+      //   },
+      //   darkMode: {
+      //     light: "#282828",
+      //     lightgray: "#3c3836",
+      //     gray: "#928374",
+      //     darkgray: "#d5c4a1",
+      //     dark: "#ebdbb2",
+      //     secondary: "#8ec07c",
+      //     tertiary: "#b8bb26",
+      //     highlight: "rgba(142, 192, 124, 0.12)",
+      //     textHighlight: "#d7992166",
+      //   },
+      // },
       colors: {
         lightMode: {
           light: "#faf8f8",
@@ -55,12 +79,19 @@ const config: QuartzConfig = {
       Plugin.CreatedModifiedDate({
         priority: ["frontmatter", "git", "filesystem"],
       }),
+      // Plugin.SyntaxHighlighting({
+      //   theme: {
+      //     light: "gruvbox-light-hard",
+      //     dark: "gruvbox-dark-medium",
+      //   },
+      //   keepBackground: false,
+      // }),
       Plugin.SyntaxHighlighting({
-        theme: {
-          light: "github-light",
-          dark: "github-dark",
-        },
-        keepBackground: false,
+          theme: {
+            light: "github-light",
+            dark: "github-dark",
+          },
+          keepBackground: false,
       }),
       Plugin.ObsidianFlavoredMarkdown({ enableInHtmlEmbed: false }),
       Plugin.GitHubFlavoredMarkdown(),

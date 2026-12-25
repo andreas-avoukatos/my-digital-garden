@@ -25,3 +25,9 @@
 .center > hr {
   display: none;
 }
+
+.page-title,
+.page-title a {
+  font-family: var(--bodyFont);
+  font-weight: 700;
+}
