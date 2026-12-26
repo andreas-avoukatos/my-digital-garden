@@ -24,5 +24,11 @@ Unlike a traditional blog, which demands complete, chronological posts, this web
 
 Again, this project is in its very first steps, but I am curious to see what things will look like in a few months' or years' time.
 
+### Some cool things that took place while studying
+- I found a [[w49#Discrete fibrations|missing size hypothesis]] in a category theory textbook, (reported and online version is fixed).
+
+--- 
+
+
 >[!quote] "When you want to build a ship, do not begin by gathering wood, cutting planks, and distributing labor; instead, begin by awakening in people their yearning for the vast and endless sea." [*Antoine de Saint-Exupéry*](https://quoteinvestigator.com/2015/08/25/sea/)
 

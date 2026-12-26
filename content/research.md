@@ -11,3 +11,4 @@ I am blessed with being given a clearly defined question (that is open in the li
 The (beginner's?) approach of "read papers and your understanding will get better the more you do this" seems to contain a lot of faith if you ask me, and I am not used to faith-driven study of any sorts.
 
 (As time passes, this note will obtain a clearer form.)
+
