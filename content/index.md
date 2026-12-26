@@ -18,11 +18,11 @@ My current research revolves around the algebraic and categorical semantics of d
 This corner of the internet serves as my digital garden and a study diary as I work on my master's thesis. On the left sidebar you can find my [[Weeknotes/|weekly notes]] alongside a few words about the [[Attended events/|events]] I've had the opportunity to attend. 
 
 Unlike a traditional blog, which demands complete, chronological posts, this website is a living work-in-progress, and is still in its infancy. In keeping with the gardening metaphor, notes here evolve through distinct stages:
-- 🌱 [Seedlings](/tags/seedling): barely started notes where more thought is needed.
+- 🌱 Seedlings: barely started notes where more thought is needed.
 - 🌿 Saplings: topics with substantial content that still need refinement.
 - 🌲 Trees: mature pieces of writing that shouldn't change much beyond minor editorial revisions.
 
-Again, this project is in its very first steps, but I am curious to see what things will look like in a few months' or years' time.
+For now, these categories remain empty, but I am curious to see what things will look like in a few months' or years' time.
 
 ### Some cool things that took place while studying
 - I found a [[w49#Discrete fibrations|missing size hypothesis]] in a category theory textbook, (reported and online version is fixed).
