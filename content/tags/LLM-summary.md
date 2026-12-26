@@ -1,1 +1,0 @@
-***A note on AI usage**: Weeknote entries tagged [LLM-summary](/tags/LLM-summary) are generated with the assistance of an LLM from my own handwritten notes. Although the LLM assists with summarisation and exposition, the underlying mathematical work and study process are my own. The tag serves to distinguish such entries from independently authored mathematical expositions.*

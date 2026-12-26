@@ -25,7 +25,7 @@ Unlike a traditional blog, which demands complete, chronological posts, this web
 For now, these categories remain empty, but I am curious to see what things will look like in a few months' or years' time.
 
 ### Some cool things that took place while studying
-- I found a [[w49#Discrete fibrations|missing size hypothesis]] in a category theory textbook, (reported and online version is fixed).
+- I found a [[w49#Discrete fibrations|missing size hypothesis]] in a category theory textbook, (reported it and the online version is fixed).
 
 --- 
 
