@@ -1,11 +1,13 @@
 import { QuartzConfig } from "./quartz/cfg"
 import * as Plugin from "./quartz/plugins"
+import notationMacros from "./notation.macros.json"
+
 
 const config: QuartzConfig = {
   configuration: {
     pageTitle: "Λvocado’s Garden",
     pageTitleSuffix: "",
-    contentDir: "/Users/andreasavoukatos/Library/Mobile\ Documents/iCloud~md~obsidian/Documents/Obsidian\ Vault/Garden",
+    contentDir: "content",
     enableSPA: true,
     enablePopovers: true,
     analytics: {
@@ -13,7 +15,12 @@ const config: QuartzConfig = {
       websiteId: 'avocado'},
     locale: "en-US",
     baseUrl: "avoukatos.xyz",
-    ignorePatterns: ["private", "templates", ".obsidian"],
+    ignorePatterns: [
+      "private",
+      "templates",
+      ".obsidian",
+      "preamble.sty",
+    ],
     defaultDateType: "modified",
     theme: {
       fontOrigin: "googleFonts",
@@ -87,18 +94,22 @@ const config: QuartzConfig = {
       //   keepBackground: false,
       // }),
       Plugin.SyntaxHighlighting({
-          theme: {
-            light: "github-light",
-            dark: "github-dark",
-          },
-          keepBackground: false,
+        theme: {
+          light: "github-light",
+          dark: "github-dark",
+        },
+        keepBackground: false,
       }),
       Plugin.ObsidianFlavoredMarkdown({ enableInHtmlEmbed: false }),
       Plugin.GitHubFlavoredMarkdown(),
       Plugin.TableOfContents(),
       Plugin.CrawlLinks({ markdownLinkResolution: "shortest" }),
       Plugin.Description(),
-      Plugin.Latex({ renderEngine: "katex" }),
+      Plugin.Latex({
+        renderEngine: "katex",
+        customMacros: notationMacros,
+      }),
+      Plugin.OrgTodo(),
     ],
     filters: [Plugin.RemoveDrafts()],
     emitters: [

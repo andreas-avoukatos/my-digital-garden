@@ -1,0 +1,18 @@
+{
+  "\\Con": "\\operatorname{Con}",
+  "\\Ty": "\\operatorname{Ty}",
+  "\\Tm": "\\operatorname{Tm}",
+  "\\Sub": "\\operatorname{Sub}",
+  "\\lam": "\\operatorname{lam}",
+  "\\app": "\\operatorname{app}",
+  "\\APP": "\\operatorname{APP}",
+  "\\id": "\\operatorname{id}",
+  "\\arr": "\\operatorname{arr}",
+  "\\El": "\\operatorname{El}",
+  "\\el": "\\operatorname{el}",
+  "\\Ob": "\\operatorname{Ob}",
+  "\\Mor": "\\operatorname{Mor}",
+  "\\lift": "{#1}^{\\uparrow}",
+  "\\ext": "\\mathbin{\\triangleright}",
+  "\\pair": "\\langle #1,#2\\rangle"
+}

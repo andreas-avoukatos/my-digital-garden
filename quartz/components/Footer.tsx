@@ -14,12 +14,25 @@ export default ((opts?: Options) => {
       timeZone: "Europe/Athens",
     })
 
-    const links = opts?.links ?? []
+    const links = opts?.links ?? {}
 
     return (
       <footer class={`${displayClass ?? ""}`}>
         <hr />
-        <p>Last update of the website: {lastUpdate}</p>
+        <div class="footer-bottom">
+          <span>Last update of the website: {lastUpdate}</span>
+
+          <a
+            class="footer-quote"
+            href="https://plato.stanford.edu/entries/camus/"
+            title="Albert Camus — The Myth of Sisyphus (1942)"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            One must imagine Sisyphus happy.
+          </a>
+        </div>
+
         <ul>
           {Object.entries(links).map(([text, link]) => (
             <li>

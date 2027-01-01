@@ -31,3 +31,19 @@
   font-family: var(--bodyFont);
   font-weight: 700;
 }
+.org-status {
+  font-family: var(--codeFont);
+  font-size: 0.85em;
+  font-weight: 700;
+  margin-right: 0.2em;
+}
+
+.org-todo      { color: #dc2626; }
+.org-done      { color: #16a34a; }
+.org-next      { color: #2563eb; }
+.org-waiting   { color: #d97706; }
+
+.org-cancelled {
+  color: var(--gray);
+  text-decoration: line-through;
+}
