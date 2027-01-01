@@ -53,3 +53,27 @@
     display: none;
   }
 }
+
+a.heading-link-copied {
+  position: relative;
+  opacity: 1 !important;
+
+  svg {
+    visibility: hidden;
+  }
+
+  &::after {
+    content: "✓";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: #689d6a;
+    pointer-events: none;
+  }
+}
+
+a.heading-link-copied.heading-link-fading {
+  opacity: 0 !important;
+  transition: opacity 120ms ease-out;
+}

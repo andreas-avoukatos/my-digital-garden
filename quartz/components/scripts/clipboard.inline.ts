@@ -35,3 +35,84 @@ document.addEventListener("nav", () => {
     }
   }
 })
+
+
+const headingCopyTimers = new WeakMap<HTMLAnchorElement, number>()
+
+document.addEventListener("click", async (event) => {
+  if (
+    event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+  ) return
+
+  if (!(event.target instanceof Element)) return
+
+  const anchor = event.target.closest<HTMLAnchorElement>(
+    'article :is(h1,h2,h3,h4,h5,h6)[id] > a[role="anchor"][href^="#"]'
+  )
+
+  if (!anchor || !navigator.clipboard?.writeText) return
+
+  event.preventDefault()
+  event.stopPropagation()
+
+  try {
+    await navigator.clipboard.writeText(anchor.href)
+    
+    if (window.location.hash !== anchor.hash) {
+      history.pushState(history.state, "", anchor.href)
+    }
+
+    anchor.parentElement?.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth",
+      block: "start",
+    })
+    
+    const previousTimer = headingCopyTimers.get(anchor)
+    if (previousTimer !== undefined) {
+      window.clearTimeout(previousTimer)
+    }
+
+    anchor.classList.remove("heading-link-fading")
+    anchor.classList.add("heading-link-copied")
+
+    const timer = window.setTimeout(() => {
+      anchor.classList.add("heading-link-fading")
+
+      const fadeTimer = window.setTimeout(() => {
+        headingCopyTimers.delete(anchor)
+
+        const reset = () => {
+          if (!headingCopyTimers.has(anchor)) {
+            anchor.classList.remove(
+              "heading-link-copied",
+              "heading-link-fading"
+            )
+          }
+        }
+
+        const heading = anchor.parentElement
+
+        if (heading?.matches(":hover")) {
+          heading.addEventListener("pointerleave", reset, {
+            once: true,
+          })
+        } else {
+          reset()
+        }
+      }, 150)
+
+      headingCopyTimers.set(anchor, fadeTimer)
+    }, 700)
+
+    headingCopyTimers.set(anchor, timer)
+  } catch (error) {
+    console.warn("Could not copy permalink:", error)
+    window.location.hash = anchor.hash
+  }
+}, true)
